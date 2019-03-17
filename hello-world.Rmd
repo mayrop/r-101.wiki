@@ -1,0 +1,282 @@
+---
+title: "Example Report"
+output:
+  html_document:
+    latex_engine: pdflatex
+    number_sections: yes
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: false 
+fig_caption: yes
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, comment = NA)
+```
+
+```{r libraries, echo = FALSE, eval = TRUE, warning = FALSE, message = FALSE}
+library(ggplot2)
+library(dplyr)
+library(moderndive)
+library(gapminder)
+library(skimr)
+library(kableExtra)
+library(gridExtra)
+```
+
+
+```{r}
+summary(cars$dist)
+summary(cars$speed)
+```
+
+There were `r nrow(cars)` cars studied
+
+http://mydomain.com
+
+And a link to my domain, on other words [linked phrase](http://mydomain.com).
+
+
+# Introduction {#sec:intro}
+
+https://rstudio-pubs-static.s3.amazonaws.com/180546_e2d5bf84795745ebb5cd3be3dab71fca.html
+http://www.statpower.net/Content/310/R%20Stuff/SampleMarkdown.html
+Student feedback is an essential source for evaluating teaching in higher education. Feedback can lead to the improvement of teaching approaches and the materials presented. However, studies into student feedback have suggested potential bias factors in the feedback given. Here, we shall examine data from a study into student feedback on professors from The University of Texas at Austin, where the students also provided information on the physical appearance of the teacher. Hence, the relationship between teaching scores and the attractiveness of the teacher will be examined. $y_i = \alpha + \beta x_i + \epsilon_i, ~~~~ \epsilon_i \sim N(0, \sigma^2),$
+
+## LaTeX
+
+### Matrices
+$$X = \begin{bmatrix}1 & x_{1} & x_{1}^2\\
+1 & x_{2} & x_{2}^2\\
+1 & x_{3} & x_{3}^2
+\end{bmatrix}$$
+
+```
+$$X = \begin{bmatrix}1 & x_{1} & x_{1}^2\\
+1 & x_{2} & x_{2}^2\\
+1 & x_{3} & x_{3}^2
+\end{bmatrix}$$
+```
+
+$$X^TX = \begin{bmatrix}
+n_1 & \sum_{j=1}^{n_1}(x_{1j}-\bar{x}_{1.}) & 0 & 0\\
+\sum_{j=1}^{n_1}(x_{1j}-\bar{x}_{1.}) & \sum_{j=1}^{n_1}(x_{1j}-\bar{x}_{1.})^2 & 0 & 0\\
+0 & 0 & n_2 & \sum_{j=1}^{n_1}(x_{1j}-\bar{x}_{1.})\\
+0 & 0 & \sum_{j=1}^{n_2}(x_{2j}-\bar{x}_{2.}) & \sum_{j=1}^{n_1}(x_{1j}-\bar{x}_{1.})^2
+\end{bmatrix}$$
+
+```
+$$X^TX = \begin{bmatrix}
+n_1 & \sum_{j=1}^{n_1}(x_{1j}-\bar{x}_{1.}) & 0 & 0\\
+\sum_{j=1}^{n_1}(x_{1j}-\bar{x}_{1.}) & \sum_{j=1}^{n_1}(x_{1j}-\bar{x}_{1.})^2 & 0 & 0\\
+0 & 0 & n_2 & \sum_{j=1}^{n_1}(x_{1j}-\bar{x}_{1.})\\
+0 & 0 & \sum_{j=1}^{n_2}(x_{2j}-\bar{x}_{2.}) & \sum_{j=1}^{n_1}(x_{1j}-\bar{x}_{1.})^2
+\end{bmatrix}$$
+```
+
+$$\begin{array}{l}
+x_{11} & x_{12} & x_{13}\\
+x_{21} & x_{22} & x_{23}
+\end{array}$$
+
+$$\Theta = \begin{pmatrix}\alpha & \beta\\
+\gamma & \delta
+\end{pmatrix}$$
+
+### Beta & Gamma Functions
+$$B(x, y) = \int_{0}^{1} t^{x-1}(1-t)^{y-1}dt $$
+```
+$$B(x, y) = \int_{0}^{1} t^{x-1}(1-t)^{y-1}dt $$
+```
+
+$$B(x, y) = \frac{\Gamma(x) ~ \Gamma(y)}{\Gamma(x+y)} $$
+$$B(x, y) = \frac{(x-1)! ~ (y - 1)!}{(x+y-1)!} $$
+
+$$B(x, y) = 2\int_{0}^{\frac{\pi}{2}}\left(\sin\theta\right)^{2x-1}\left(\cos\theta\right)^{2y-1}d\theta $$
+$$B(x, y) = \frac{x+y}{xy}\prod_{n=1}^{Inf} \left(1 + \frac{xy}{x+y+n}\right)^{-1} $$
+
+$$\ln e^x = x $$
+
+$$
+\left.\frac{1}{x}\right|_0^\infty
+$$
+$$
+\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}
+$$
+
+### Greek Letters
+I have the pleasure to meet some amazing people from [Greece](https://en.wikipedia.org/wiki/Greece). And here's the Greek alphabet and below is the 
+
+$$\widehat{\mbox{Hwt}} = \widehat{\alpha} +
+\widehat{\beta}_{\mbox{Male}} \cdot \mathbb{I}_{\mbox{Male}}(x) $$
+
+$$\begin{array}{llll}{pcr}
+\mbox{} & \mbox{Display} & \mbox{Code} & \mbox{Display} & \mbox{Code} & \mbox{Display} & \mbox{Code}\\
+alpha & \alpha & \mbox{\alpha} & A & \mbox{A}\\
+beta & \beta & \mbox{\beta} & B & \mbox{B}\\
+gamma & \gamma & \mbox{\gamma} & \Gamma & \mbox{\Gamma}\\
+delta & \delta & \mbox{\delta} & \Delta & \mbox{\Delta}\\
+epsilon & \epsilon & \mbox{\epsilon} & E & \mbox{E} & \varepsilon & \mbox{\varepsilon}\\
+zeta & \zeta & \mbox{\zeta} & Z & \mbox{Z}\\
+eta & \eta & \mbox{\eta} & H & \mbox{H}\\
+theta & \theta & \mbox{\theta} & \Theta & \mbox{\Theta} & \vartheta & \mbox{\vartheta}\\
+iota & \iota & \mbox{\iota} & I & \mbox{I}\\
+kappa & \kappa & \mbox{\kappa} & K & \mbox{K}\\
+lambda & \lambda & \mbox{\lambda} & \Lambda & \mbox{\Lambda}\\
+mu & \mu & \mbox{\mu} & M & \mbox{M}\\
+nu & \nu & \mbox{\nu} & N & \mbox{N}\\
+xi & \xi & \mbox{\xi} & \Xi & \mbox{\Xi}\\
+o & o & \mbox{o} & O & \mbox{O}\\
+pi & \pi & \mbox{\pi} & \Pi & \mbox{\Pi}\\
+rho & \rho & \mbox{\rho} & P & \mbox{P} & \varrho & \mbox{\varrho}\\
+sigma & \sigma & \mbox{\sigma} & \Sigma & \mbox{\Sigma} \\
+tau & \tau & \mbox{\tau} & T & \mbox{T}\\
+upsilon & \upsilon & \mbox{\upsilon} & \Upsilon & \mbox{\Upsilon}\\
+phi & \phi & \mbox{\phi} & \Phi & \mbox{\Phi} & \varphi & \mbox{\varphi}\\
+chi & \chi & \mbox{\chi} & X & \mbox{X}\\
+psi & \Psi & \mbox{\Psi} & \psi & \mbox{\psi}\\
+omega & \omega & \mbox{\omega} & \Omega & \mbox{\Omega}\\
+\end{array}$$
+
+#### Examples 
+$$\hat{y_i} = \alpha + \beta x_i + \gamma x_i^2 + \epsilon_i$$
+
+```
+$$\hat{y_i} = \alpha + \beta x_i + \gamma x_i^2 + \epsilon_i$$
+```
+
+$$\widehat{\mbox{Hwt}} = \widehat{\alpha} +
+\widehat{\beta}_{\mbox{Male}} \cdot \mathbb{I}_{\mbox{Male}}(x) $$
+
+
+$$\begin{equation} 
+  f\left(k\right) = \binom{n}{k} p^k\left(1-p\right)^{n-k}
+\end{equation}$$
+
+$$\begin{equation} 
+\frac{d}{dx}\left( \int_{a}^{x} f(u)\,du\right)=f(x)
+\end{equation}$$
+
+Normal Distribution
+$$\begin{equation} 
+\frac{1}{\sqrt{2\pi\sigma^2}}e^\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)
+\end{equation}$$
+
+$$\begin{equation} 
+\frac{1}{\sqrt{2\pi\sigma^2}}exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)
+\end{equation}$$
+
+
+$$\begin{vmatrix}a & b\\
+c & d
+\end{vmatrix}=ad-bc$$
+
+$$\alpha \times \otimes \oplus \cup \cap \beta \gamma \rho ~\sigma ~ \delta \epsilon$$
+
+```
+$$\alpha \times \otimes \oplus \cup \cap \beta \gamma \rho \sigma \delta \epsilon$$
+```
+
+$$y_i = \alpha + \beta x_i + \epsilon_i, ~~~~ \epsilon_i \sim N(0, \sigma^2),$$
+
+Section \ref{sec:eda} consists of an exploratory data analysis of teaching evaluation scores and explores the potential relationship between teaching scores and the perceived attractiveness of the teacher. Section \ref{sec:fda} contains the results from fitting a linear regression model to the data, as well as the assessment of the model assumptions. Concluding remarks are given in Section \ref{sec:con}.
+
+# Exploratory data analysis {#sec:eda}
+
+```{r data, echo = FALSE, eval = TRUE, warning = FALSE, message = FALSE}
+evals.scores <- evals %>%
+  select(score, bty_avg)
+```
+
+Table \ref{tab:summary} contains summary statistics on the teaching and beauty scores of the `r nrow(evals.scores)` teaching instructors from the University of Texas at Austin. First, if we look at teaching score, which is an average of the average teaching scores based on students' evaluations on a scale between 1 and 5, we see that the middle 50% of teaching scores lie between `r round(quantile(evals.scores$score, 0.25), 2)` and `r round(quantile(evals.scores$score, 0.75), 2)`, with an average teaching score of `r round(mean(evals.scores$score), 2)`. Secondly, if we look at the beauty score of the instructors, which is an average of the beauty scores from a panel of six students' scores on a scale between 1 and 10, we see that the middle 50% lies between `r round(quantile(evals.scores$bty_avg, 0.25), 2)` and `r round(quantile(evals.scores$bty_avg, 0.75), 2)`, with an average beauty score of `r round(mean(evals.scores$bty_avg), 2)`. There is also more variability in beauty scores, as seen from the standard deviation (SD), however, this may well be due to it being on a larger scale than the teaching scores (1 to 10 vs.\ 1 to 5).
+
+```{r summary, echo = FALSE, eval = TRUE, warning = FALSE, message = FALSE}
+skim_with(numeric = list(hist = NULL, missing = NULL, complete = NULL, n = NULL))
+evals.scores %>%
+  skim_to_list() %>%
+  .$numeric %>%
+  kable(col.names = c("Variable", "Mean", "SD", "Minimum", "1st quartile", "Median", "3rd quartile",
+                      "Maximum"),
+        caption = '\\label{tab:summary} Summary statistics on teaching and beauty scores.',
+        booktabs = TRUE, format = "latex") %>%
+  kable_styling(font_size = 10, latex_options = "hold_position")
+```
+
+```{r correlation, echo = FALSE, eval = TRUE, warning = FALSE, message = FALSE}
+Cor.scores <- evals.scores %>%
+  get_correlation(formula = score ~ bty_avg)
+```
+
+```{r eval=TRUE, echo = FALSE}
+  figuree<-"fig:scatttt"
+```
+
+Figure :D \ref{figuree} displays a scatterplot of the teaching score against beauty score. Here, there appears to be a positive relationship between teaching and beauty scores. Hence, teaching score tends to increase with beauty score. However, as seen from Figure \ref{fig:scat} and the observed correlation coefficient (`r round(Cor.scores, 3)`), it is only a weakly positive relationship. A linear regression model will now be fitted to assess the relationship between teaching and beauty scores.
+
+```{r scatplot, echo = FALSE, eval = TRUE, out.width = '80%', fig.align = "center", warning = FALSE, fig.cap = "\\label{figuree} Relationship between teaching and beauty scores. The best-fitting line has been superimposed."}
+ggplot(evals.scores, aes(x = bty_avg, y = score)) +
+  geom_point() +
+  labs(x = "Beauty Score", y = "Teaching Score") +
+  geom_smooth(method = "lm", se = FALSE)
+```
+
+# Formal data analysis {#sec:fda}
+
+The linear regression model that will be fitted to the data is as follows:
+
+
+where $y_i$ and $x_i$ denote the **teaching score** and **beauty score** of the $i^{th}$ teaching instructor, respectively. The intercept of the linear regression line is denoted by $\alpha$, while the slope is given by $\beta$. The $i^{th}$ random error component is denoted by $\epsilon_i$, which are normally distributed with mean zero and variance $\sigma^2$.
+
+```{r coefs, echo = FALSE, eval = TRUE, warning = FALSE, message = FALSE}
+model <- lm(score ~ bty_avg, data = evals.scores)
+Coefs <- round(coef(model), 3)
+```
+
+Table \ref{tab:reg} displays the estimated intercept and slope parameters of the best-fitting line from the regression model. Hence, the best-fitting line is given as:
+
+$$\widehat{\mbox{teaching score}} = `r Coefs[1]` + `r Coefs[2]` \cdot \mbox{beauty score}.$$
+
+That is, for every one unit increase in beauty score, there is an associated increase in teaching score of, on average, `r Coefs[2]`. This agrees with the exploratory analysis carried out in Section \ref{sec:eda}, that is, the relationship between teaching scores and beauty scores is positive, if only weakly positive. Before concluding, the assumptions corresponding to the linear regression model need to assessed.
+
+```{r regtable, echo = FALSE, eval = TRUE, warning = FALSE, message = FALSE}
+get_regression_table(model)[, 1:2] %>%
+  kable(caption = '\\label{tab:reg} Estimates of the intercept and slope from the fitted linear regression model.',
+        booktabs = TRUE, format = "latex") %>%
+  kable_styling(latex_options = 'HOLD_position')
+```
+
+```{r regpoints, echo = FALSE, eval = TRUE, warning = FALSE, message = FALSE}
+regression.points <- get_regression_points(model)
+```
+
+Figure \ref{fig:resids} shows scatterplots of the residuals against the explanatory variable beauty score, as well as the fitted values. Here we can see that there is no obvious pattern in the residuals, which appear to be evenly scattered above and below the zero line, and hence have mean zero. Also, the spread of the residuals is constant across all values of the explanatory variable and fitted values, and as such display no obvious change in variability. Hence, the random error component of the regression model satisfies the assumptions of having mean zero and constant variance. Now we need to examine whether they are normally distributed.
+
+```{r residplots, echo = FALSE, eval = TRUE, fig.width = 13, fig.align = "center", warning = FALSE, fig.cap = "\\label{fig:resids} Scatterplots of the residuals against beauty score (left) and the fitted values (right)."}
+p1 <- ggplot(regression.points, aes(x = bty_avg, y = residual)) +
+      geom_point() +
+      labs(x = "Beauty score", y = "Residual") +
+      geom_hline(yintercept = 0, col = "blue", size = 1) 
+
+p2 <- ggplot(regression.points, aes(x = score_hat, y = residual)) +
+      geom_point() +
+      labs(x = "Fitted values", y = "Residual") +
+      geom_hline(yintercept = 0, col = "blue", size = 1) 
+
+grid.arrange(p1, p2, ncol = 2)
+```
+
+\newpage
+
+Figure \ref{fig:residhist} displays a histogram of the residuals. Here, the histogram appears to be slightly left-skewed, however, it appears to be relatively bell-shaped and centred around zero. Hence, the assumption of normally distributed errors appears to hold for the fitted regression model.
+
+```{r residplots2, echo = FALSE, eval = TRUE, out.width = '75%', fig.align = "center", warning = FALSE, fig.cap = "\\label{fig:residhist} Histogram of the residuals.", message = FALSE, fig.pos = "H"}
+ggplot(regression.points, aes(x = residual)) +
+      geom_histogram(color = "white") +
+      labs(x = "Residual") 
+```
+
+
+# Conclusions {#sec:con}
+
+The student feedback on professors from the University of Texas at Austin suggests that there may be potential for bias factors, such as the attractiveness of the teacher, when it comes to providing feedback. This is observed from the fitted regression model, where teaching score was found to increase with increasing beauty score. However, the relationship observed is only weakly positive (correlation coefficient of `r round(Cor.scores, 3)`), with an associated increase in teaching score of, on average, `r Coefs[2]`, with every one unit increase in beauty score.
